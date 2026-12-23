@@ -117,7 +117,7 @@ export class AircraftService {
               existingFlightNumbers.map((flight) => flight.flightNumber),
             );
           });
-        return aircraftResponse.data;
+        return aircraftResponse;
       } else {
         /* Technical error notification showing */
         this.notificationService.showErrorNotification(
@@ -125,6 +125,33 @@ export class AircraftService {
           `${getTechnicalErrorMessage()}`,
         );
       }
+    } else {
+      /* Technical error notification showing */
+      this.notificationService.showErrorNotification(
+        `${getTechnicalErrorTitle()}`,
+        `${getTechnicalErrorMessage()}`,
+      );
+    }
+  }
+
+  /* Aircrafts import */
+  public async importAircrafts(aircraftsToImport: any[]): Promise<any> {
+    const aircraftsResponsesStatus: string[] = [];
+
+    await Promise.all(
+      aircraftsToImport.map(async (aircraft: any) => {
+        const userResponse: any = await this.createAircraft(aircraft);
+
+        if (userResponse.status.toString().startsWith('20')) {
+          aircraftsResponsesStatus.push(userResponse.status.toString());
+        }
+      }),
+    );
+
+    this.refreshAircraftsList();
+
+    if (aircraftsResponsesStatus.length === aircraftsToImport.length) {
+      return true;
     } else {
       /* Technical error notification showing */
       this.notificationService.showErrorNotification(
