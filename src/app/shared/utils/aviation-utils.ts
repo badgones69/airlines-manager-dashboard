@@ -185,20 +185,24 @@ export function validateAndFormatFlights(
   flightsFormValues: any,
   homeHubId: number,
   routes: Route[],
+  isImport: boolean,
 ): Flight[] {
   let flights: Flight[] = [];
   let flightsDurationsByDestination: Record<string, string[]> = {};
 
   flightsFormValues.forEach((flightFormValue: any, index: number) => {
-    const flightLengthValue: string =
+    const flightLengthValue: string = isImport ? flightFormValue.length :
       flightFormValue[getLengthFieldIdentifier(index)];
+
     let takeOff: Date = convertStringTimeInDate(
+      isImport ? flightFormValue.departureTime :
       flightFormValue[getDepartureTimeFieldIdentifier(index)],
       false,
     );
+    
     let landing: Date = getLanding(takeOff, flightLengthValue);
 
-    let flightDestination: any =
+    let flightDestination: any = isImport ? flightFormValue.route :
       flightFormValue[getRouteFieldIdentifier(index)];
 
     if (!flightsDurationsByDestination[flightDestination.iata]) {

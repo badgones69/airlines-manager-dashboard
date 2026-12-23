@@ -9,6 +9,7 @@ export const IMPORT_USERS = 'IMPORT_USERS';
 export const IMPORT_HUBS = 'IMPORT_HUBS';
 export const IMPORT_DESTINATIONS = 'IMPORT_DESTINATIONS';
 export const IMPORT_ROUTES = 'IMPORT_ROUTES';
+export const IMPORT_AIRCRAFTS = 'IMPORT_AIRCRAFTS';
 
 /* Forms fields patterns */
 export const IDENTITY_PATTERN = String.raw`^[a-zA-Zßñçãáàâäéèêëíìîïõо́òôöúùûüẞÑÇÃÁÀÂÄÉÈÊËÍÌÎÏÕÒÓÔÖÚÙÛÜ'\.]+(?:[ -][a-zA-Zßñçãáàâäéèêëíìîïõо́òôöúùûüẞÑÇÃÁÀÂÄÉÈÊËÍÌÎÏÕÒÓÔÖÚÙÛÜ'\.]+)*$`;

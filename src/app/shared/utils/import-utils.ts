@@ -1,4 +1,4 @@
-import { IMPORT_DESTINATIONS, IMPORT_HUBS, IMPORT_ROUTES, IMPORT_USERS } from '../constants/forms-constants';
+import { IMPORT_AIRCRAFTS, IMPORT_DESTINATIONS, IMPORT_HUBS, IMPORT_ROUTES, IMPORT_USERS } from '../constants/forms-constants';
 import { UserService } from '../services/user.service';
 
 export function mapImportFileData(
@@ -52,6 +52,28 @@ export function mapImportFileData(
           departureHub: values[0],
           arrivalAirport: values[1],
         });
+      });
+      break;
+    case IMPORT_AIRCRAFTS:
+      importFileData.forEach(line => {
+        let values: any[] = line.split(';');
+        let airplaneIndex: any = mappedData.findIndex(aircraft => aircraft.airplaneId === values[0]);
+
+        if (airplaneIndex < 0) {
+          mappedData.push({
+            airplaneId: values[0],
+            manufacturer: values[1],
+            model: values[2],
+            homeHub: values[3],
+          });
+        } else {
+          mappedData[airplaneIndex].flights = mappedData[airplaneIndex].flights || [];
+          mappedData[airplaneIndex].flights.push({
+            route: values[1],
+            departureTime: values[2],
+            length: values[3],
+          });
+        }
       });
       break;
   }

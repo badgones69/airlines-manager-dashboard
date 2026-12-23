@@ -28,7 +28,8 @@ import { BehaviorSubject } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { mapImportFileData } from '../../utils/import-utils';
 import { isValidHeader } from '../../imports-validators/commons-validators';
-import { IMPORT_FORM_MODE } from '../../constants/forms-constants';
+import { IMPORT_AIRCRAFTS, IMPORT_FORM_MODE } from '../../constants/forms-constants';
+import { FLIGHTS_IMPORT_HEADER, getNumberAircraftsLabel } from '../../labels/dialogs/import-aircrafts-dialog';
 
 @Component({
   selector: 'import-dialog',
@@ -95,7 +96,14 @@ export class ImportDialogComponent implements OnInit {
         .text()
         .then((result) => {
           let lines: string[] = result.split('\r\n');
-          if (!isValidHeader(this.origin, lines.shift())) {
+          let headers: string | undefined = lines.shift();
+
+          if (this.origin === IMPORT_AIRCRAFTS) {
+            const flightHeader: string = lines.includes(FLIGHTS_IMPORT_HEADER) ? lines.splice(lines.indexOf(FLIGHTS_IMPORT_HEADER), 1)[0] : '';
+            headers += `\r\n${flightHeader}`;
+          }
+
+          if (!isValidHeader(this.origin, headers)) {
             throw new Error('Invalid file');
           } else {
             this.importFileData = lines;
@@ -116,9 +124,18 @@ export class ImportDialogComponent implements OnInit {
         })
         .finally(() => {
           if (this.importFileData.length > 0) {
-            this.importFileSize$.next(
-              `${getNumberLabel(this.origin, this.importFileData.length)}`,
-            );
+            if (this.origin === IMPORT_AIRCRAFTS) {
+              const aircraftsCount: number = this.importFileData.filter(line => !line.includes(':')).length;
+              const flightsCount: number = this.importFileData.filter(line => line.includes(':')).length;
+
+              this.importFileSize$.next(
+                `${getNumberAircraftsLabel(aircraftsCount, flightsCount)}`,
+              );
+            } else {
+              this.importFileSize$.next(
+                `${getNumberLabel(this.origin, this.importFileData.length)}`,
+              );
+            }
           }
         });
     } else {

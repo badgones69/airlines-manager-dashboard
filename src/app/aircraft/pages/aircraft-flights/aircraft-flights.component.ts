@@ -26,14 +26,16 @@ import {
 } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import {
-  getAircraftFlightRouteInputLabel,
   getAircraftFlightsDialogTitle,
-  getAircraftFlightDepartureTimeInputLabel,
   getAircraftNumberFlightsInputLabel,
   getValidateButtonLabel,
-  getAircraftFlightLengthInputLabel,
   getNumberFlightsFieldValueErrorMessage,
 } from '../../../shared/labels/dialogs/aircraft-flights-dialog';
+import {
+  getAircraftFlightRouteLabel,
+  getAircraftFlightDepartureTimeLabel,
+  getAircraftFlightLengthLabel,
+} from '../../../shared/labels/commons/flight-common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import {
@@ -182,10 +184,10 @@ export class AircraftFlightsComponent implements OnInit {
     /* Form title, fields and button initialization */
     this.aircraftFlightsDialogTitle = getAircraftFlightsDialogTitle();
     this.aircraftNumberFlightsInputLabel = getAircraftNumberFlightsInputLabel();
-    this.aircraftFlightRouteInputLabel = getAircraftFlightRouteInputLabel();
+    this.aircraftFlightRouteInputLabel = getAircraftFlightRouteLabel();
     this.aircraftFlightDepartureTimeInputLabel =
-      getAircraftFlightDepartureTimeInputLabel();
-    this.aircraftFlightLengthInputLabel = getAircraftFlightLengthInputLabel();
+      getAircraftFlightDepartureTimeLabel();
+    this.aircraftFlightLengthInputLabel = getAircraftFlightLengthLabel();
     this.validateButtonLabel = getValidateButtonLabel();
 
     this.aircraftFlightsForm

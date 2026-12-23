@@ -87,6 +87,9 @@
           <button mat-icon-button routerLink="../add">
             <i class="material-icons">add</i>
           </button>
+          <button mat-icon-button (click)="importAircrafts()">
+            <i class="material-icons">upload</i>
+          </button>
         </th>
         <td mat-cell *matCellDef="let aircraft">
           <button mat-icon-button (click)="openAircraftForm(aircraft)">

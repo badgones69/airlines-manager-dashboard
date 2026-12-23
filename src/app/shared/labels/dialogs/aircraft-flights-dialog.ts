@@ -6,18 +6,6 @@ export function getAircraftNumberFlightsInputLabel(): string {
   return 'NOMBRE DE VOLS (ALLER-RETOUR)';
 }
 
-export function getAircraftFlightRouteInputLabel(): string {
-  return 'LIGNE';
-}
-
-export function getAircraftFlightDepartureTimeInputLabel(): string {
-  return 'DÉPART';
-}
-
-export function getAircraftFlightLengthInputLabel(): string {
-  return 'DURÉE TOTALE';
-}
-
 export function getNumberFlightsFieldValueErrorMessage(): string {
   return 'entre 0 et 12 vols';
 }
