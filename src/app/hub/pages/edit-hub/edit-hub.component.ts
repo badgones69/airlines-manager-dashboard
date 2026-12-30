@@ -53,22 +53,21 @@ export class EditHubComponent implements OnInit {
   }
 
   /* Hub editing */
-  editHub(hub: any): void {
+  async editHub(hub: any): Promise<void> {
     hub.airportUUID = this.initHubToEdit.uuid;
     // Hub updating
-    this.airportService.updateAirport(hub).then((result: any) => {
-      // If hub is updated
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getHubFormTitle()}`.toUpperCase(),
-          `${getHubFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to hubs list
-        this.router.navigate(['hubs', 'list']);
-      }
-    });
+    const result: any = await this.airportService.updateAirport(hub);
+    // If hub is updated
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getHubFormTitle()}`.toUpperCase(),
+        `${getHubFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to hubs list
+      void this.router.navigate(['hubs', 'list']);
+    }
   }
 }

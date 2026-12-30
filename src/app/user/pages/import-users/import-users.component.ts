@@ -48,21 +48,19 @@ export class ImportUsersComponent implements OnInit {
   }
 
   /* Users importing */
-  importUsers(users: any[]): void {
+  async importUsers(users: any[]): Promise<void> {
     if (isValidUsersList(users)) {
       const usersLitToDB: any[] = this.userMapper.usersListToDB(users);
-
       // Users import
-      this.userService.importUsers(usersLitToDB).then((result: any) => {
-        // If users are imported
-        if (result) {
-          /* Success notification showing */
-          this.notificationService.showSuccessNotification(
-            this.usersImportDialogTitle.toUpperCase(),
-            `${getImportUsersFormSuccessNotificationMessage()}`,
-          );
-        }
-      });
+      const result = await this.userService.importUsers(usersLitToDB);
+      // If users are imported
+      if (result) {
+        /* Success notification showing */
+        this.notificationService.showSuccessNotification(
+          this.usersImportDialogTitle.toUpperCase(),
+          `${getImportUsersFormSuccessNotificationMessage()}`,
+        );
+      }
     } else {
       /* Import file data error notification showing */
       this.notificationService.showErrorNotification(

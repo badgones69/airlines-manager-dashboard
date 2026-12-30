@@ -56,24 +56,27 @@ export class ImportAircraftsComponent implements OnInit {
     isValidAircraftsList(aircrafts, this.airportService, this.routeService).then((isValid: boolean) => {
       if (isValid) {
         const aircraftsLitToDB: any[] = this.aircraftMapper.aircraftsListToDB(aircrafts);
-
         // Aircrafts import
-        this.aircraftService.importAircrafts(aircraftsLitToDB).then((result: any) => {
-          // If aircrafts are imported
-          if (result) {
-            /* Success notification showing */
-            this.notificationService.showSuccessNotification(
-              this.aircraftsImportDialogTitle.toUpperCase(),
-              `${getImportAircraftsFormSuccessNotificationMessage()}`,
-            );
-          }
-        });
+        return this.aircraftService.importAircrafts(aircraftsLitToDB)
       } else {
-        /* Import file data error notification showing */
-        this.notificationService.showErrorNotification(
+        throw new Error('Import file data error');
+      }
+    }).then((result: any) => {
+      // If aircrafts are imported
+      if (result) {
+        /* Success notification showing */
+        this.notificationService.showSuccessNotification(
           this.aircraftsImportDialogTitle.toUpperCase(),
-          `${getImportFileDataErrorNotificationMessage()}`,
+          `${getImportAircraftsFormSuccessNotificationMessage()}`,
         );
+      }
+    }).catch((error: Error) => {
+      if (error.message === 'Import file data error') {
+        /* Import file data error notification showing */
+          this.notificationService.showErrorNotification(
+            this.aircraftsImportDialogTitle.toUpperCase(),
+            `${getImportFileDataErrorNotificationMessage()}`,
+          );
       }
     });
   }

@@ -44,21 +44,20 @@ export class AddRouteComponent implements OnInit {
   }
 
   /* Route adding */
-  addRoute(route: any): void {
+  async addRoute(route: any): Promise<void> {
     // Route creation
-    this.routeService.createRoute(route).then((result: any) => {
-      // If route is created
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getRouteFormTitle()}`.toUpperCase(),
-          `${getRouteFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to routes list
-        this.router.navigate(['routes', 'list']);
-      }
-    });
+    const result = await this.routeService.createRoute(route);
+    // If route is created
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getRouteFormTitle()}`.toUpperCase(),
+        `${getRouteFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to routes list
+      void this.router.navigate(['routes', 'list']);
+    }
   }
 }

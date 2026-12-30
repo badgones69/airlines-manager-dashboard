@@ -34,17 +34,16 @@ export class ImportDestinationsComponent implements OnInit {
   }
 
   /* Destinations importing */
-  importDestinations(destinations: any[]): void {
+  async importDestinations(destinations: any[]): Promise<void> {
     // Destinations import
-    this.airportService.importAirports(destinations).then((result: any) => {
-      // If destinations are imported
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          this.destinationsImportDialogTitle.toUpperCase(),
-          `${getImportDestinationsFormSuccessNotificationMessage()}`,
-        );
-      }
-    });
+    const result: any = await this.airportService.importAirports(destinations);
+    // If destinations are imported
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        this.destinationsImportDialogTitle.toUpperCase(),
+        `${getImportDestinationsFormSuccessNotificationMessage()}`,
+      );
+    }
   }
 }

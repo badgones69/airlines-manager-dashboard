@@ -29,14 +29,38 @@ export class AirportService {
   /* Hubs list loading */
   public refreshHubsList(): void {
     this.findAllHubs().then((hubs) => {
-      this.hubs$.next(hubs);
+      if (hubs.length === 0) {
+        throw new Error('Technical error');
+      } else {
+        this.hubs$.next(hubs);
+      }
+    }).catch((error: Error) => {
+      if( error.message === 'Technical error' ) {
+        /* Technical error notification showing */
+        this.notificationService.showErrorNotification(
+          `${getTechnicalErrorTitle()}`,
+          `${getTechnicalErrorMessage()}`,
+        );
+      }
     });
   }
 
   /* Destinations list loading */
   public refreshDestinationsList(): void {
     this.findAllDestinations().then((destinations) => {
-      this.destinations$.next(destinations);
+      if (destinations.length === 0) {
+        throw new Error('Technical error');
+      } else {
+        this.destinations$.next(destinations);
+      }
+    }).catch((error: Error) => {
+      if( error.message === 'Technical error' ) {
+        /* Technical error notification showing */
+        this.notificationService.showErrorNotification(
+          `${getTechnicalErrorTitle()}`,
+          `${getTechnicalErrorMessage()}`,
+        );
+      }
     });
   }
 
