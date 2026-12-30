@@ -45,21 +45,20 @@ export class AddDestinationComponent implements OnInit {
   }
 
   /* Destination adding */
-  addDestination(destination: any): void {
+  async addDestination(destination: any): Promise<void> {
     // Destination creation
-    this.airportService.createAirport(destination).then((result: any) => {
-      // If destination is created
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getDestinationFormTitle()}`.toUpperCase(),
-          `${getDestinationFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to destinations list
-        this.router.navigate(['destinations', 'list']);
-      }
-    });
+    const result: any = await this.airportService.createAirport(destination);
+    // If destination is created
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getDestinationFormTitle()}`.toUpperCase(),
+        `${getDestinationFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to destinations list
+      void this.router.navigate(['destinations', 'list']);
+    }
   }
 }

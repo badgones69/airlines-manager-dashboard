@@ -34,17 +34,16 @@ export class ImportHubsComponent implements OnInit {
   }
 
   /* Hubs importing */
-  importHubs(hubs: any[]): void {
+  async importHubs(hubs: any[]): Promise<void> {
     // Hubs import
-    this.airportService.importAirports(hubs).then((result: any) => {
-      // If hubs are imported
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          this.hubsImportDialogTitle.toUpperCase(),
-          `${getImportHubsFormSuccessNotificationMessage()}`,
-        );
-      }
-    });
+    const result = await this.airportService.importAirports(hubs);
+    // If hubs are imported
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        this.hubsImportDialogTitle.toUpperCase(),
+        `${getImportHubsFormSuccessNotificationMessage()}`,
+      );
+    }
   }
 }

@@ -28,7 +28,19 @@ export class AircraftService {
   /* Aircrafts list loading */
   public refreshAircraftsList(): void {
     this.findAllAircrafts().then((aircrafts) => {
-      this.aircrafts$.next(aircrafts);
+      if (aircrafts.length === 0) {
+        throw new Error('Technical error');
+      } else {
+        this.aircrafts$.next(aircrafts);
+      }
+    }).catch((error: Error) => {
+      if( error.message === 'Technical error' ) {
+        /* Technical error notification showing */
+        this.notificationService.showErrorNotification(
+          `${getTechnicalErrorTitle()}`,
+          `${getTechnicalErrorMessage()}`,
+        );
+      }
     });
   }
 
@@ -113,11 +125,24 @@ export class AircraftService {
         this.flightService
           .findAllExistingFlightNumbers()
           .then((existingFlightNumbers) => {
-            this.flightService.cacheExistingFlightNumbers(
-              existingFlightNumbers.map((flight) => flight.flightNumber),
-            );
+            if (existingFlightNumbers) {
+              this.flightService.cacheExistingFlightNumbers(
+                existingFlightNumbers.map((flight) => flight.flightNumber),
+              );
+              return aircraftResponse;
+            } else {
+              throw new Error('Technical error');
+            }
+          })
+          .catch((error: Error) => {
+            if( error.message === 'Technical error' ) {
+              /* Technical error notification showing */
+              this.notificationService.showErrorNotification(
+                `${getTechnicalErrorTitle()}`,
+                `${getTechnicalErrorMessage()}`,
+              );
+            }
           });
-        return aircraftResponse;
       } else {
         /* Technical error notification showing */
         this.notificationService.showErrorNotification(
@@ -254,11 +279,24 @@ export class AircraftService {
         this.flightService
           .findAllExistingFlightNumbers()
           .then((existingFlightNumbers) => {
-            this.flightService.cacheExistingFlightNumbers(
-              existingFlightNumbers.map((flight) => flight.flightNumber),
-            );
+            if (existingFlightNumbers) {
+              this.flightService.cacheExistingFlightNumbers(
+                existingFlightNumbers.map((flight) => flight.flightNumber),
+              );
+              return aircraftResponse.data;
+            } else {
+              throw new Error('Technical error');
+            }
+          })
+          .catch((error: Error) => {
+            if( error.message === 'Technical error' ) {
+              /* Technical error notification showing */
+              this.notificationService.showErrorNotification(
+                `${getTechnicalErrorTitle()}`,
+                `${getTechnicalErrorMessage()}`,
+              );
+            }
           });
-        return aircraftResponse.data;
       } else {
         /* Technical error notification showing */
         this.notificationService.showErrorNotification(

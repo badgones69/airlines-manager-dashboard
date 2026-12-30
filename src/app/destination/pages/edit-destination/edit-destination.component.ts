@@ -53,22 +53,21 @@ export class EditDestinationComponent implements OnInit {
   }
 
   /* Destination editing */
-  editDestination(destination: any): void {
+  async editDestination(destination: any): Promise<void> {
     destination.airportUUID = this.initDestinationToEdit.uuid;
     // Destination updating
-    this.airportService.updateAirport(destination).then((result: any) => {
-      // If destination is updated
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getDestinationFormTitle()}`.toUpperCase(),
-          `${getDestinationFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to destinations list
-        this.router.navigate(['destinations', 'list']);
-      }
-    });
+    const result: any = await this.airportService.updateAirport(destination);
+    // If destination is updated
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getDestinationFormTitle()}`.toUpperCase(),
+        `${getDestinationFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to destinations list
+      void this.router.navigate(['destinations', 'list']);
+    }
   }
 }

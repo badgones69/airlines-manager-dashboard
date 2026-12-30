@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import supabase from '../constants/services-constants';
+import { NotificationService } from './notification.service';
+import { getTechnicalErrorMessage, getTechnicalErrorTitle } from '../labels/errors';
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +13,7 @@ export class AirlineService {
     '',
   );
 
-  constructor() {
+  constructor(readonly notificationService: NotificationService) {
     this.refreshAirlinesList();
     this.refreshAirlineLogo();
   }
@@ -19,7 +21,19 @@ export class AirlineService {
   /* Airlines list loading */
   public refreshAirlinesList(): void {
     this.findAllAirlines().then((airlines) => {
-      this.airlines$.next(airlines);
+      if (airlines.length === 0) {
+        throw new Error('Technical error');
+      } else {
+        this.airlines$.next(airlines);
+      }
+    }).catch((error: Error) => {
+      if( error.message === 'Technical error' ) {
+        /* Technical error notification showing */
+        this.notificationService.showErrorNotification(
+          `${getTechnicalErrorTitle()}`,
+          `${getTechnicalErrorMessage()}`,
+        );
+      }
     });
   }
 
@@ -29,7 +43,19 @@ export class AirlineService {
       this.airlineLogo$.next(newAirlineLogo);
     } else {
       this.findAirline().then((airline) => {
-        this.airlineLogo$.next(airline?.airlineLogo ?? '');
+        if (airline?.length === 1) {
+          this.airlineLogo$.next(airline[0]?.airlineLogo ?? '');
+        } else {
+          throw new Error('Technical error');
+        }
+      }).catch((error: Error) => {
+        if( error.message === 'Technical error' ) {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
       });
     }
   }
@@ -55,7 +81,7 @@ export class AirlineService {
   public async findAirline(): Promise<any> {
     const { data } = await supabase.from('AIRLINE').select().eq('airlineID', 1);
 
-    return data?.[0];
+    return data;
   }
 
   /* Airline updating */

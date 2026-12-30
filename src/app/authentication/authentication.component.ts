@@ -65,6 +65,7 @@ import { FlightService } from '../shared/services/flight.service';
 })
 export class AuthenticationComponent implements OnInit {
   public userMapper: UserMapper = new UserMapper();
+  public userFound!: any;
 
   /* Form properties */
   public authenticationForm!: FormGroup;
@@ -161,46 +162,51 @@ export class AuthenticationComponent implements OnInit {
         if (result) {
           // If user exists
           if (result.length > 0) {
-            const userFound = result[0];
+            this.userFound = result[0];
             // Password comparison
-            compare(
+            return compare(
               this.authenticationForm.value.password,
-              userFound.userPassword,
-            ).then((isValid: any) => {
-              // If password is valid
-              if (isValid) {
-                // User mapping
-                const user: User = this.userMapper.userFromDB(userFound);
-                // Session opening
-                this.userService.connectUser(user);
-                /* Flight numbers caching */
-                this.flightService
-                  .findAllExistingFlightNumbers()
-                  .then((existingFlightNumbers) => {
-                    this.flightService.cacheExistingFlightNumbers(
-                      existingFlightNumbers.map(
-                        (flight) => flight.flightNumber,
-                      ),
-                    );
-                  });
-                // Redirection to home page
-                this.router.navigate(['home']);
-              } else {
-                /* Error notification showing */
-                this.notificationService.showErrorNotification(
-                  `${this.authenticationFormTitle.toUpperCase()}`,
-                  `${getErrorNotificationMessage()}`,
-                );
-              }
-            });
-          } else {
-            /* Error notification showing */
-            this.notificationService.showErrorNotification(
-              `${this.authenticationFormTitle.toUpperCase()}`,
-              `${getErrorNotificationMessage()}`,
+              this.userFound.userPassword,
             );
+          } else {
+            throw new Error('Authentication failed');
           }
         } else {
+          throw new Error('Technical error');
+        }
+      }).then((isValid: any) => {
+        // If password is valid
+        if (isValid) {
+          // User mapping
+          const user: User = this.userMapper.userFromDB(this.userFound);
+          // Session opening
+          this.userService.connectUser(user);
+          /* Flight numbers caching */
+          return this.flightService
+            .findAllExistingFlightNumbers();
+        } else {
+          throw new Error('Authentication failed');
+        }
+      }).then((existingFlightNumbers) => {
+        if (existingFlightNumbers) {
+          this.flightService.cacheExistingFlightNumbers(
+            existingFlightNumbers.map(
+              (flight) => flight.flightNumber,
+            ),
+          );
+          // Redirection to home page
+          void this.router.navigate(['home']);
+        } else {
+          throw new Error('Technical error');
+        }
+      }).catch((error: Error) => {
+        if (error.message === 'Authentication failed') {
+          /* Error notification showing */
+          this.notificationService.showErrorNotification(
+            `${this.authenticationFormTitle.toUpperCase()}`,
+            `${getErrorNotificationMessage()}`,
+          );
+        } else if (error.message === 'Technical error') {
           /* Technical error notification showing */
           this.notificationService.showErrorNotification(
             `${getTechnicalErrorTitle()}`,
