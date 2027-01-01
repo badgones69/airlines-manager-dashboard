@@ -34,12 +34,8 @@ export class AircraftService {
         this.aircrafts$.next(aircrafts);
       }
     }).catch((error: Error) => {
-      if( error.message === 'Technical error' ) {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
+      if (error.message === 'Technical error') {
+        this.showTechnicalErrorNotification();
       }
     });
   }
@@ -121,41 +117,19 @@ export class AircraftService {
       this.refreshAircraftsList();
 
       if (flightsResponsesStatus.length === aircraftFlights.length) {
-        /* Flight numbers caching */
-        this.flightService
-          .findAllExistingFlightNumbers()
-          .then((existingFlightNumbers) => {
-            if (existingFlightNumbers) {
-              this.flightService.cacheExistingFlightNumbers(
-                existingFlightNumbers.map((flight) => flight.flightNumber),
-              );
-              return aircraftResponse;
-            } else {
-              throw new Error('Technical error');
-            }
-          })
-          .catch((error: Error) => {
-            if( error.message === 'Technical error' ) {
-              /* Technical error notification showing */
-              this.notificationService.showErrorNotification(
-                `${getTechnicalErrorTitle()}`,
-                `${getTechnicalErrorMessage()}`,
-              );
-            }
-          });
+        try {
+          await this.refreshExistingFlightNumbers();
+          return aircraftResponse;
+        } catch (error: any) {
+          if (error.message === 'Technical error') {
+            this.showTechnicalErrorNotification();
+          }
+        }
       } else {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
+        this.showTechnicalErrorNotification();
       }
     } else {
-      /* Technical error notification showing */
-      this.notificationService.showErrorNotification(
-        `${getTechnicalErrorTitle()}`,
-        `${getTechnicalErrorMessage()}`,
-      );
+      this.showTechnicalErrorNotification();
     }
   }
 
@@ -178,11 +152,7 @@ export class AircraftService {
     if (aircraftsResponsesStatus.length === aircraftsToImport.length) {
       return true;
     } else {
-      /* Technical error notification showing */
-      this.notificationService.showErrorNotification(
-        `${getTechnicalErrorTitle()}`,
-        `${getTechnicalErrorMessage()}`,
-      );
+      this.showTechnicalErrorNotification();
     }
   }
 
@@ -275,41 +245,19 @@ export class AircraftService {
         flightsResponsesStatus.length ==
         aircraftFlights.length + flightsToCreate.length + flightsToDelete.length
       ) {
-        /* Flight numbers caching */
-        this.flightService
-          .findAllExistingFlightNumbers()
-          .then((existingFlightNumbers) => {
-            if (existingFlightNumbers) {
-              this.flightService.cacheExistingFlightNumbers(
-                existingFlightNumbers.map((flight) => flight.flightNumber),
-              );
-              return aircraftResponse.data;
-            } else {
-              throw new Error('Technical error');
-            }
-          })
-          .catch((error: Error) => {
-            if( error.message === 'Technical error' ) {
-              /* Technical error notification showing */
-              this.notificationService.showErrorNotification(
-                `${getTechnicalErrorTitle()}`,
-                `${getTechnicalErrorMessage()}`,
-              );
-            }
-          });
+        try {
+          await this.refreshExistingFlightNumbers();
+          return aircraftResponse.data;
+        } catch (error: any) {
+          if (error.message === 'Technical error') {
+            this.showTechnicalErrorNotification();
+          }
+        }
       } else {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
+        this.showTechnicalErrorNotification();
       }
     } else {
-      /* Technical error notification showing */
-      this.notificationService.showErrorNotification(
-        `${getTechnicalErrorTitle()}`,
-        `${getTechnicalErrorMessage()}`,
-      );
+      this.showTechnicalErrorNotification();
     }
   }
 
@@ -322,5 +270,27 @@ export class AircraftService {
 
     this.refreshAircraftsList();
     return response;
+  }
+
+  /* Technical error notification showing */
+  private showTechnicalErrorNotification(): void {
+    this.notificationService.showErrorNotification(
+      getTechnicalErrorTitle(),
+      getTechnicalErrorMessage(),
+    );
+  }
+
+  /* Flight numbers caching */
+  private async refreshExistingFlightNumbers(): Promise<void> {
+    const existingFlightNumbers =
+      await this.flightService.findAllExistingFlightNumbers();
+
+    if (!existingFlightNumbers) {
+      throw new Error('Technical error');
+    }
+
+    this.flightService.cacheExistingFlightNumbers(
+      existingFlightNumbers.map((flight) => flight.flightNumber),
+    );
   }
 }
