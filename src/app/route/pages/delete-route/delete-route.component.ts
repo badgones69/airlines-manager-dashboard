@@ -45,27 +45,29 @@ export class DeleteRouteComponent implements OnInit {
     // If deletion is confirmed by user
     if (isDeletionDialogConfirmed) {
       // Route deletion
-      this.routeService.deleteRoute(this.routeUUID).then((response) => {
-        // If route is deleted
-        if (response.status === 204) {
-          /* Success notification showing */
-          this.notificationService.showSuccessNotification(
-            this.deleteRouteDialogTitle.toUpperCase(),
-            getRouteFormSuccessNotificationMessage(DELETE_FORM_MODE),
-          );
-        } else {
-          throw new Error('Technical error');
-        }
-      })
-      .catch((error: Error) => {
-        if (error.message === 'Technical error') {
-          /* Technical error notification showing */
-          this.notificationService.showErrorNotification(
-            `${getTechnicalErrorTitle()}`,
-            `${getTechnicalErrorMessage()}`,
-          );
-        }
-      });
+      this.routeService
+        .deleteRoute(this.routeUUID)
+        .then((response) => {
+          // If route is deleted
+          if (response.status === 204) {
+            /* Success notification showing */
+            this.notificationService.showSuccessNotification(
+              this.deleteRouteDialogTitle.toUpperCase(),
+              getRouteFormSuccessNotificationMessage(DELETE_FORM_MODE),
+            );
+          } else {
+            throw new Error('Technical error');
+          }
+        })
+        .catch((error: Error) => {
+          if (error.message === 'Technical error') {
+            /* Technical error notification showing */
+            this.notificationService.showErrorNotification(
+              `${getTechnicalErrorTitle()}`,
+              `${getTechnicalErrorMessage()}`,
+            );
+          }
+        });
     }
   }
 }

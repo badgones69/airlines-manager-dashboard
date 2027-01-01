@@ -28,40 +28,44 @@ export class AirportService {
 
   /* Hubs list loading */
   public refreshHubsList(): void {
-    this.findAllHubs().then((hubs) => {
-      if (hubs.length === 0) {
-        throw new Error('Technical error');
-      } else {
-        this.hubs$.next(hubs);
-      }
-    }).catch((error: Error) => {
-      if( error.message === 'Technical error' ) {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
-      }
-    });
+    this.findAllHubs()
+      .then((hubs) => {
+        if (hubs.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.hubs$.next(hubs);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
+      });
   }
 
   /* Destinations list loading */
   public refreshDestinationsList(): void {
-    this.findAllDestinations().then((destinations) => {
-      if (destinations.length === 0) {
-        throw new Error('Technical error');
-      } else {
-        this.destinations$.next(destinations);
-      }
-    }).catch((error: Error) => {
-      if( error.message === 'Technical error' ) {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
-      }
-    });
+    this.findAllDestinations()
+      .then((destinations) => {
+        if (destinations.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.destinations$.next(destinations);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
+      });
   }
 
   /* Hubs list reading */
@@ -157,13 +161,15 @@ export class AirportService {
   public async importAirports(airportsToImport: any[]): Promise<any> {
     const airportsResponsesStatus: string[] = [];
 
-    await Promise.all(airportsToImport.map(async (airport: any) => {
-      const airportResponse: any = await this.createAirport(airport);
+    await Promise.all(
+      airportsToImport.map(async (airport: any) => {
+        const airportResponse: any = await this.createAirport(airport);
 
-      if (airportResponse.status.toString().startsWith('20')) {
-        airportsResponsesStatus.push(airportResponse.status.toString());
-      }
-    }));
+        if (airportResponse.status.toString().startsWith('20')) {
+          airportsResponsesStatus.push(airportResponse.status.toString());
+        }
+      }),
+    );
 
     this.refreshHubsList();
     this.refreshDestinationsList();

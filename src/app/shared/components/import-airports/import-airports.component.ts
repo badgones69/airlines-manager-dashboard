@@ -25,7 +25,10 @@ export class ImportAirportsComponent implements OnInit {
   constructor(readonly notificationService: NotificationService) {}
 
   ngOnInit(): void {
-    this.airportsImportTemplateFile = new Blob([`${getAirportsImportTemplateFile()}`], { type: 'text/plain;charset=utf-8,' });
+    this.airportsImportTemplateFile = new Blob(
+      [`${getAirportsImportTemplateFile()}`],
+      { type: 'text/plain;charset=utf-8,' },
+    );
   }
 
   /* Airports importing */

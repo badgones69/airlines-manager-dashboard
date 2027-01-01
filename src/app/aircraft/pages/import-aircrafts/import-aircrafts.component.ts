@@ -53,31 +53,35 @@ export class ImportAircraftsComponent implements OnInit {
 
   /* Aircrafts importing */
   importAircrafts(aircrafts: any[]): void {
-    isValidAircraftsList(aircrafts, this.airportService, this.routeService).then((isValid: boolean) => {
-      if (isValid) {
-        const aircraftsLitToDB: any[] = this.aircraftMapper.aircraftsListToDB(aircrafts);
-        // Aircrafts import
-        return this.aircraftService.importAircrafts(aircraftsLitToDB)
-      } else {
-        throw new Error('Import file data error');
-      }
-    }).then((result: any) => {
-      // If aircrafts are imported
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          this.aircraftsImportDialogTitle.toUpperCase(),
-          `${getImportAircraftsFormSuccessNotificationMessage()}`,
-        );
-      }
-    }).catch((error: Error) => {
-      if (error.message === 'Import file data error') {
-        /* Import file data error notification showing */
+    isValidAircraftsList(aircrafts, this.airportService, this.routeService)
+      .then((isValid: boolean) => {
+        if (isValid) {
+          const aircraftsLitToDB: any[] =
+            this.aircraftMapper.aircraftsListToDB(aircrafts);
+          // Aircrafts import
+          return this.aircraftService.importAircrafts(aircraftsLitToDB);
+        } else {
+          throw new Error('Import file data error');
+        }
+      })
+      .then((result: any) => {
+        // If aircrafts are imported
+        if (result) {
+          /* Success notification showing */
+          this.notificationService.showSuccessNotification(
+            this.aircraftsImportDialogTitle.toUpperCase(),
+            `${getImportAircraftsFormSuccessNotificationMessage()}`,
+          );
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Import file data error') {
+          /* Import file data error notification showing */
           this.notificationService.showErrorNotification(
             this.aircraftsImportDialogTitle.toUpperCase(),
             `${getImportFileDataErrorNotificationMessage()}`,
           );
-      }
-    });
+        }
+      });
   }
 }

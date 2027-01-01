@@ -189,67 +189,72 @@ export class AirlineComponent implements OnInit {
     this.resetButtonLabel = getResetButtonLabel(EDIT_FORM_MODE);
     this.resetButtonIcon = getResetButtonIcon(EDIT_FORM_MODE);
 
-    this.airlineService.findAirline().then((airline) => {
-      if (airline?.length === 1) {
-        this.initAirlineToEdit = this.airlineMapper.airlineFromDB(airline[0]);
+    this.airlineService
+      .findAirline()
+      .then((airline) => {
+        if (airline?.length === 1) {
+          this.initAirlineToEdit = this.airlineMapper.airlineFromDB(airline[0]);
 
-        if (airlineEdited) {
-          airlineEdited.nationality = getCountryByName(
-            typeof airlineEdited.nationality === 'string'
-              ? airlineEdited.nationality
-              : airlineEdited.nationality.name,
+          if (airlineEdited) {
+            airlineEdited.nationality = getCountryByName(
+              typeof airlineEdited.nationality === 'string'
+                ? airlineEdited.nationality
+                : airlineEdited.nationality.name,
+            );
+          }
+
+          this.airlineService.airlineLogo.subscribe((airlineLogo) => {
+            if (airlineLogo) {
+              this.airlineLogoImage = `src/images/logos/64x64/${airlineLogo}.png`;
+            }
+          });
+
+          // @ts-ignore
+          this.filteredCountries = this.airlineForm
+            .get(this.nationalityFieldIdentifier)
+            ?.valueChanges.pipe(
+              distinctUntilChanged(),
+              startWith(''),
+              map((country) =>
+                country
+                  ? this.filterCountries(country)
+                  : this.countries.slice(),
+              ),
+            );
+
+          this.airlineForm
+            .get(this.nationalityFieldIdentifier)
+            ?.valueChanges.pipe(takeUntil(new Subject<void>()))
+            .subscribe((countryValueChanged) =>
+              this.changeNationalityFlag(countryValueChanged),
+            );
+
+          this.airlineForm.patchValue({
+            icao: airlineEdited?.icao ?? this.initAirlineToEdit?.icao,
+            name: airlineEdited?.name ?? this.initAirlineToEdit?.name,
+          });
+
+          this.airlineForm
+            .get(this.nationalityFieldIdentifier)
+            ?.setValue(
+              airlineEdited?.nationality ?? this.initAirlineToEdit?.nationality,
+            );
+          this.nationalityFlag =
+            airlineEdited?.nationality.flagCode ??
+            this.initAirlineToEdit?.nationality.flagCode;
+        } else {
+          throw new Error('Technical error');
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
           );
         }
-
-        this.airlineService.airlineLogo.subscribe((airlineLogo) => {
-          if (airlineLogo) {
-            this.airlineLogoImage = `src/images/logos/64x64/${airlineLogo}.png`;
-          }
-        });
-
-        // @ts-ignore
-        this.filteredCountries = this.airlineForm
-          .get(this.nationalityFieldIdentifier)
-          ?.valueChanges.pipe(
-            distinctUntilChanged(),
-            startWith(''),
-            map((country) =>
-              country ? this.filterCountries(country) : this.countries.slice(),
-            ),
-          );
-
-        this.airlineForm
-          .get(this.nationalityFieldIdentifier)
-          ?.valueChanges.pipe(takeUntil(new Subject<void>()))
-          .subscribe((countryValueChanged) =>
-            this.changeNationalityFlag(countryValueChanged),
-          );
-
-        this.airlineForm.patchValue({
-          icao: airlineEdited?.icao ?? this.initAirlineToEdit?.icao,
-          name: airlineEdited?.name ?? this.initAirlineToEdit?.name,
-        });
-
-        this.airlineForm
-          .get(this.nationalityFieldIdentifier)
-          ?.setValue(
-            airlineEdited?.nationality ?? this.initAirlineToEdit?.nationality,
-          );
-        this.nationalityFlag =
-          airlineEdited?.nationality.flagCode ??
-          this.initAirlineToEdit?.nationality.flagCode;
-      } else {
-        throw new Error('Technical error');
-      }
-    }).catch((error: Error) => {
-      if (error.message === 'Technical error') {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
-      }
-    });
+      });
   }
 
   /* Logo field listener */
@@ -406,7 +411,8 @@ export class AirlineComponent implements OnInit {
             } else {
               throw new Error('Technical error');
             }
-          }).catch((error: Error) => {
+          })
+          .catch((error: Error) => {
             if (error.message === 'Technical error') {
               /* Technical error notification showing */
               this.notificationService.showErrorNotification(

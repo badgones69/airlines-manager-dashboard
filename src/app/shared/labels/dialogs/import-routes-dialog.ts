@@ -1,4 +1,7 @@
-import { getDepartureHubLabel, getArrivalAirportLabel } from '../../labels/forms/route-form';
+import {
+  getDepartureHubLabel,
+  getArrivalAirportLabel,
+} from '../../labels/forms/route-form';
 
 export function getImportRoutesFormTitle(): string {
   return 'de ligne(s)';

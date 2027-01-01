@@ -2,7 +2,10 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import supabase from '../constants/services-constants';
 import { NotificationService } from './notification.service';
-import { getTechnicalErrorMessage, getTechnicalErrorTitle } from '../labels/errors';
+import {
+  getTechnicalErrorMessage,
+  getTechnicalErrorTitle,
+} from '../labels/errors';
 
 @Injectable({
   providedIn: 'root',
@@ -20,36 +23,16 @@ export class AirlineService {
 
   /* Airlines list loading */
   public refreshAirlinesList(): void {
-    this.findAllAirlines().then((airlines) => {
-      if (airlines.length === 0) {
-        throw new Error('Technical error');
-      } else {
-        this.airlines$.next(airlines);
-      }
-    }).catch((error: Error) => {
-      if( error.message === 'Technical error' ) {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
-      }
-    });
-  }
-
-  /* Airline logo loading */
-  public refreshAirlineLogo(newAirlineLogo?: string): void {
-    if (newAirlineLogo) {
-      this.airlineLogo$.next(newAirlineLogo);
-    } else {
-      this.findAirline().then((airline) => {
-        if (airline?.length === 1) {
-          this.airlineLogo$.next(airline[0]?.airlineLogo ?? '');
-        } else {
+    this.findAllAirlines()
+      .then((airlines) => {
+        if (airlines.length === 0) {
           throw new Error('Technical error');
+        } else {
+          this.airlines$.next(airlines);
         }
-      }).catch((error: Error) => {
-        if( error.message === 'Technical error' ) {
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
           /* Technical error notification showing */
           this.notificationService.showErrorNotification(
             `${getTechnicalErrorTitle()}`,
@@ -57,6 +40,30 @@ export class AirlineService {
           );
         }
       });
+  }
+
+  /* Airline logo loading */
+  public refreshAirlineLogo(newAirlineLogo?: string): void {
+    if (newAirlineLogo) {
+      this.airlineLogo$.next(newAirlineLogo);
+    } else {
+      this.findAirline()
+        .then((airline) => {
+          if (airline?.length === 1) {
+            this.airlineLogo$.next(airline[0]?.airlineLogo ?? '');
+          } else {
+            throw new Error('Technical error');
+          }
+        })
+        .catch((error: Error) => {
+          if (error.message === 'Technical error') {
+            /* Technical error notification showing */
+            this.notificationService.showErrorNotification(
+              `${getTechnicalErrorTitle()}`,
+              `${getTechnicalErrorMessage()}`,
+            );
+          }
+        });
     }
   }
 

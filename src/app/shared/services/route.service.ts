@@ -26,21 +26,23 @@ export class RouteService {
 
   /* Routes list loading */
   public refreshRoutesList(): void {
-    this.findAllRoutes().then((routes) => {
-      if (routes.length === 0) {
-        throw new Error('Technical error');
-      } else {
-        this.routes$.next(routes);
-      }
-    }).catch((error: Error) => {
-      if( error.message === 'Technical error' ) {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
-      }
-    });
+    this.findAllRoutes()
+      .then((routes) => {
+        if (routes.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.routes$.next(routes);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
+      });
   }
 
   /* Routes list reading */

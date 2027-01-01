@@ -27,17 +27,19 @@ export class AircraftService {
 
   /* Aircrafts list loading */
   public refreshAircraftsList(): void {
-    this.findAllAircrafts().then((aircrafts) => {
-      if (aircrafts.length === 0) {
-        throw new Error('Technical error');
-      } else {
-        this.aircrafts$.next(aircrafts);
-      }
-    }).catch((error: Error) => {
-      if (error.message === 'Technical error') {
-        this.showTechnicalErrorNotification();
-      }
-    });
+    this.findAllAircrafts()
+      .then((aircrafts) => {
+        if (aircrafts.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.aircrafts$.next(aircrafts);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          this.showTechnicalErrorNotification();
+        }
+      });
   }
 
   /* Aircraft flights loading */

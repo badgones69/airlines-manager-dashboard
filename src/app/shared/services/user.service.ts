@@ -37,21 +37,23 @@ export class UserService {
 
   /* Users list loading */
   public refreshUsersList(): void {
-    this.findAllUsers().then((users) => {
-      if (users.length === 0) {
-        throw new Error('Technical error');
-      } else {
-        this.users$.next(users);
-      }
-    }).catch((error: Error) => {
-      if( error.message === 'Technical error' ) {
-        /* Technical error notification showing */
-        this.notificationService.showErrorNotification(
-          `${getTechnicalErrorTitle()}`,
-          `${getTechnicalErrorMessage()}`,
-        );
-      }
-    });
+    this.findAllUsers()
+      .then((users) => {
+        if (users.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.users$.next(users);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
+      });
   }
 
   /* Authenticated user reading */

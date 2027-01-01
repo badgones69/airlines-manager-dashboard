@@ -1,4 +1,9 @@
-import { getGivenNameLabel, getLoginLabel, getProfileLabel, getSurnameLabel } from '../commons/user-common';
+import {
+  getGivenNameLabel,
+  getLoginLabel,
+  getProfileLabel,
+  getSurnameLabel,
+} from '../commons/user-common';
 
 export function getImportUsersFormTitle(): string {
   return "d'utilisateur(s)";

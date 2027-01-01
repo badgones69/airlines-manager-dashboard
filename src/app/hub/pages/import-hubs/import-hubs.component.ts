@@ -1,9 +1,15 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { NotificationService } from '../../../shared/services/notification.service';
 import { AirportService } from '../../../shared/services/airport.service';
-import { IMPORT_FORM_MODE, IMPORT_HUBS } from '../../../shared/constants/forms-constants';
+import {
+  IMPORT_FORM_MODE,
+  IMPORT_HUBS,
+} from '../../../shared/constants/forms-constants';
 import { ImportAirportsComponent } from '../../../shared/components/import-airports/import-airports.component';
-import { getImportHubsFormSuccessNotificationMessage, getImportHubsFormTitle } from '../../../shared/labels/dialogs/import-hubs-dialog';
+import {
+  getImportHubsFormSuccessNotificationMessage,
+  getImportHubsFormTitle,
+} from '../../../shared/labels/dialogs/import-hubs-dialog';
 import { getFormModeLabel } from '../../../shared/labels/commons/form-common';
 import { AirportMapper } from '../../../shared/mappers/AirportMapper';
 
@@ -30,7 +36,7 @@ export class ImportHubsComponent implements OnInit {
     this.hubsImportDialogTitle = `${getFormModeLabel(
       IMPORT_FORM_MODE,
     )} ${getImportHubsFormTitle()}`;
-    this.hubsImportTemplateFileName = 'import_hubs_template.txt'
+    this.hubsImportTemplateFileName = 'import_hubs_template.txt';
   }
 
   /* Hubs importing */

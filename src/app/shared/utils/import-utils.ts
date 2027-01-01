@@ -1,4 +1,10 @@
-import { IMPORT_AIRCRAFTS, IMPORT_DESTINATIONS, IMPORT_HUBS, IMPORT_ROUTES, IMPORT_USERS } from '../constants/forms-constants';
+import {
+  IMPORT_AIRCRAFTS,
+  IMPORT_DESTINATIONS,
+  IMPORT_HUBS,
+  IMPORT_ROUTES,
+  IMPORT_USERS,
+} from '../constants/forms-constants';
 import { UserService } from '../services/user.service';
 
 export function mapImportFileData(
@@ -29,7 +35,7 @@ export function mapImportFileData(
       break;
     case IMPORT_HUBS:
     case IMPORT_DESTINATIONS:
-      importFileData.forEach(line => {
+      importFileData.forEach((line) => {
         let values: any[] = line.split(';');
 
         mappedData.push({
@@ -45,7 +51,7 @@ export function mapImportFileData(
       });
       break;
     case IMPORT_ROUTES:
-      importFileData.forEach(line => {
+      importFileData.forEach((line) => {
         let values: any[] = line.split(';');
 
         mappedData.push({
@@ -55,9 +61,11 @@ export function mapImportFileData(
       });
       break;
     case IMPORT_AIRCRAFTS:
-      importFileData.forEach(line => {
+      importFileData.forEach((line) => {
         let values: any[] = line.split(';');
-        let airplaneIndex: any = mappedData.findIndex(aircraft => aircraft.airplaneId === values[0]);
+        let airplaneIndex: any = mappedData.findIndex(
+          (aircraft) => aircraft.airplaneId === values[0],
+        );
 
         if (airplaneIndex < 0) {
           mappedData.push({
@@ -67,7 +75,8 @@ export function mapImportFileData(
             homeHub: values[3],
           });
         } else {
-          mappedData[airplaneIndex].flights = mappedData[airplaneIndex].flights || [];
+          mappedData[airplaneIndex].flights =
+            mappedData[airplaneIndex].flights || [];
           mappedData[airplaneIndex].flights.push({
             route: values[1],
             departureTime: values[2],
@@ -77,6 +86,6 @@ export function mapImportFileData(
       });
       break;
   }
-    
+
   return mappedData;
 }

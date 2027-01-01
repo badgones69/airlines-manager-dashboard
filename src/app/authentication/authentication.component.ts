@@ -174,7 +174,8 @@ export class AuthenticationComponent implements OnInit {
         } else {
           throw new Error('Technical error');
         }
-      }).then((isValid: any) => {
+      })
+      .then((isValid: any) => {
         // If password is valid
         if (isValid) {
           // User mapping
@@ -182,24 +183,23 @@ export class AuthenticationComponent implements OnInit {
           // Session opening
           this.userService.connectUser(user);
           /* Flight numbers caching */
-          return this.flightService
-            .findAllExistingFlightNumbers();
+          return this.flightService.findAllExistingFlightNumbers();
         } else {
           throw new Error('Authentication failed');
         }
-      }).then((existingFlightNumbers) => {
+      })
+      .then((existingFlightNumbers) => {
         if (existingFlightNumbers) {
           this.flightService.cacheExistingFlightNumbers(
-            existingFlightNumbers.map(
-              (flight) => flight.flightNumber,
-            ),
+            existingFlightNumbers.map((flight) => flight.flightNumber),
           );
           // Redirection to home page
           void this.router.navigate(['home']);
         } else {
           throw new Error('Technical error');
         }
-      }).catch((error: Error) => {
+      })
+      .catch((error: Error) => {
         if (error.message === 'Authentication failed') {
           /* Error notification showing */
           this.notificationService.showErrorNotification(
