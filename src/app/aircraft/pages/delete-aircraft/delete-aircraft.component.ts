@@ -56,6 +56,11 @@ export class DeleteAircraftComponent implements OnInit {
               getAircraftFormSuccessNotificationMessage(DELETE_FORM_MODE),
             );
           } else {
+            throw new Error('Technical error');
+          }
+        })
+        .catch((error: Error) => {
+          if (error.message === 'Technical error') {
             /* Technical error notification showing */
             this.notificationService.showErrorNotification(
               `${getTechnicalErrorTitle()}`,

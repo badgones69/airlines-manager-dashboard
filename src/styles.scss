@@ -17,6 +17,7 @@
     local("MaterialSymbolsOutlinedIcons-Regular"),
     url(../src/images/material-icons/MaterialSymbolsOutlined-Regular.ttf)
       format("truetype");
+  font-display: fallback;
 }
 .material-icons {
   font-family: "Material Symbols", Arial, sans-serif;

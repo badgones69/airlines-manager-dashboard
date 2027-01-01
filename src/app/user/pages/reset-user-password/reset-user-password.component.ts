@@ -270,8 +270,13 @@ export class ResetUserPasswordComponent implements OnInit {
             `${getResetUserPasswordFormSuccessNotificationMessage()}`,
           );
           // Redirection to users list
-          this.router.navigate(['users', 'list']);
+          void this.router.navigate(['users', 'list']);
         } else {
+          throw new Error('Technical error');
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
           /* Technical error notification showing */
           this.notificationService.showErrorNotification(
             `${getTechnicalErrorTitle()}`,

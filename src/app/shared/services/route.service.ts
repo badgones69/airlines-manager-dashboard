@@ -26,9 +26,23 @@ export class RouteService {
 
   /* Routes list loading */
   public refreshRoutesList(): void {
-    this.findAllRoutes().then((routes) => {
-      this.routes$.next(routes);
-    });
+    this.findAllRoutes()
+      .then((routes) => {
+        if (routes.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.routes$.next(routes);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
+      });
   }
 
   /* Routes list reading */
@@ -102,7 +116,34 @@ export class RouteService {
         `${getExistingRouteErrorNotificationMessage()}`,
       );
     } else if (response.status.toString().startsWith('20')) {
-      return response.data;
+      return response;
+    } else {
+      /* Technical error notification showing */
+      this.notificationService.showErrorNotification(
+        `${getTechnicalErrorTitle()}`,
+        `${getTechnicalErrorMessage()}`,
+      );
+    }
+  }
+
+  /* Routes import */
+  public async importRoutes(routesToImport: any[]): Promise<any> {
+    const routesResponsesStatus: string[] = [];
+
+    await Promise.all(
+      routesToImport.map(async (route: any) => {
+        const routeResponse: any = await this.createRoute(route);
+
+        if (routeResponse.status.toString().startsWith('20')) {
+          routesResponsesStatus.push(routeResponse.status.toString());
+        }
+      }),
+    );
+
+    this.refreshRoutesList();
+
+    if (routesResponsesStatus.length === routesToImport.length) {
+      return true;
     } else {
       /* Technical error notification showing */
       this.notificationService.showErrorNotification(

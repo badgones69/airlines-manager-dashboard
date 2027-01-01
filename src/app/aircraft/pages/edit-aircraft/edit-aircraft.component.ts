@@ -51,22 +51,21 @@ export class EditAircraftComponent implements OnInit {
   }
 
   /* Aircraft editing */
-  editAircraft(aircraft: any): void {
+  async editAircraft(aircraft: any): Promise<void> {
     aircraft.aircraftUUID = this.initAircraftToEdit.uuid;
     // Aircraft updating
-    this.aircraftService.updateAircraft(aircraft).then((result: any) => {
-      // If aircraft is updated
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getAircraftFormTitle()}`.toUpperCase(),
-          `${getAircraftFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to aircrafts list
-        this.router.navigate(['aircrafts', 'list']);
-      }
-    });
+    const result: any = await this.aircraftService.updateAircraft(aircraft);
+    // If aircraft is updated
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getAircraftFormTitle()}`.toUpperCase(),
+        `${getAircraftFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to aircrafts list
+      void this.router.navigate(['aircrafts', 'list']);
+    }
   }
 }

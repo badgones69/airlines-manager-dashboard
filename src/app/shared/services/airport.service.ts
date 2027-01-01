@@ -28,16 +28,44 @@ export class AirportService {
 
   /* Hubs list loading */
   public refreshHubsList(): void {
-    this.findAllHubs().then((hubs) => {
-      this.hubs$.next(hubs);
-    });
+    this.findAllHubs()
+      .then((hubs) => {
+        if (hubs.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.hubs$.next(hubs);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
+      });
   }
 
   /* Destinations list loading */
   public refreshDestinationsList(): void {
-    this.findAllDestinations().then((destinations) => {
-      this.destinations$.next(destinations);
-    });
+    this.findAllDestinations()
+      .then((destinations) => {
+        if (destinations.length === 0) {
+          throw new Error('Technical error');
+        } else {
+          this.destinations$.next(destinations);
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Technical error') {
+          /* Technical error notification showing */
+          this.notificationService.showErrorNotification(
+            `${getTechnicalErrorTitle()}`,
+            `${getTechnicalErrorMessage()}`,
+          );
+        }
+      });
   }
 
   /* Hubs list reading */
@@ -119,7 +147,35 @@ export class AirportService {
         airportHub ? getHubFormTitle() : getDestinationFormTitle(),
       );
     } else if (response.status.toString().startsWith('20')) {
-      return response.data;
+      return response;
+    } else {
+      /* Technical error notification showing */
+      this.notificationService.showErrorNotification(
+        `${getTechnicalErrorTitle()}`,
+        `${getTechnicalErrorMessage()}`,
+      );
+    }
+  }
+
+  /* Airports import */
+  public async importAirports(airportsToImport: any[]): Promise<any> {
+    const airportsResponsesStatus: string[] = [];
+
+    await Promise.all(
+      airportsToImport.map(async (airport: any) => {
+        const airportResponse: any = await this.createAirport(airport);
+
+        if (airportResponse.status.toString().startsWith('20')) {
+          airportsResponsesStatus.push(airportResponse.status.toString());
+        }
+      }),
+    );
+
+    this.refreshHubsList();
+    this.refreshDestinationsList();
+
+    if (airportsResponsesStatus.length === airportsToImport.length) {
+      return true;
     } else {
       /* Technical error notification showing */
       this.notificationService.showErrorNotification(

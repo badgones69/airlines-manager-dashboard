@@ -44,21 +44,20 @@ export class AddAircraftComponent implements OnInit {
   }
 
   /* Aircraft adding */
-  addAircraft(aircraft: any): void {
+  async addAircraft(aircraft: any): Promise<void> {
     // Aircraft creation
-    this.aircraftService.createAircraft(aircraft).then((result: any) => {
-      // If aircraft is created
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getAircraftFormTitle()}`.toUpperCase(),
-          `${getAircraftFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to aircrafts list
-        this.router.navigate(['aircrafts', 'list']);
-      }
-    });
+    const result: any = await this.aircraftService.createAircraft(aircraft);
+    // If aircraft is created
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getAircraftFormTitle()}`.toUpperCase(),
+        `${getAircraftFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to aircrafts list
+      void this.router.navigate(['aircrafts', 'list']);
+    }
   }
 }
