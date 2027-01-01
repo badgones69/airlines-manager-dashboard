@@ -1,8 +1,8 @@
 {
   "private": true,
   "productName": "AM Dashboard",
-  "version": "1.6.0-beta.01",
-  "releaseNumber": "31",
+  "version": "1.6.0",
+  "releaseNumber": "32",
   "releaseDate": "2027-01-01",
   "author": "Florian RENARD",
   "scripts": {
