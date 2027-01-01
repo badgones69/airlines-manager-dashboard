@@ -52,22 +52,21 @@ export class EditRouteComponent implements OnInit {
   }
 
   /* Route editing */
-  editRoute(route: any): void {
+  async editRoute(route: any): Promise<void> {
     route.routeUUID = this.initRouteToEdit.uuid;
     // Route updating
-    this.routeService.updateRoute(route).then((result: any) => {
-      // If route is updated
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getRouteFormTitle()}`.toUpperCase(),
-          `${getRouteFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to routes list
-        this.router.navigate(['routes', 'list']);
-      }
-    });
+    const result = await this.routeService.updateRoute(route);
+    // If route is updated
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getRouteFormTitle()}`.toUpperCase(),
+        `${getRouteFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to routes list
+      void this.router.navigate(['routes', 'list']);
+    }
   }
 }

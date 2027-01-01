@@ -45,21 +45,18 @@ export class AddHubComponent implements OnInit {
   }
 
   /* Hub adding */
-  addHub(hub: any): void {
+  async addHub(hub: any): Promise<void> {
     // Hub creation
-    this.airportService.createAirport(hub).then((result: any) => {
-      // If hub is created
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getHubFormTitle()}`.toUpperCase(),
-          `${getHubFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to hubs list
-        this.router.navigate(['hubs', 'list']);
-      }
-    });
+    const result: any = await this.airportService.createAirport(hub);
+    // If hub is created
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(this.formMode)} ${getHubFormTitle()}`.toUpperCase(),
+        `${getHubFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to hubs list
+      void this.router.navigate(['hubs', 'list']);
+    }
   }
 }

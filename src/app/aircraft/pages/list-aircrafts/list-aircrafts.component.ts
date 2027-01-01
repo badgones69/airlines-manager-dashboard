@@ -27,13 +27,14 @@ import {
   getManufacturerLabel,
   getModelLabel,
   getHomeHubLabel,
-} from '../../../shared/labels/forms/aircraft-form';
+} from '../../../shared/labels/commons/aircraft-common';
 import { getAircraftsListTitle } from '../../../shared/labels/lists';
 import { CommonModule } from '@angular/common';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { NoopScrollStrategy } from '@angular/cdk/overlay';
 import { FlightsDetailsComponent } from '../flights-details/flights-details.component';
 import { DeleteAircraftComponent } from '../delete-aircraft/delete-aircraft.component';
+import { ImportAircraftsComponent } from '../import-aircrafts/import-aircrafts.component';
 
 @Component({
   selector: 'list-aircrafts',
@@ -150,6 +151,19 @@ export class ListAircraftsComponent implements OnInit, AfterViewInit {
       },
     );
     dialogRef.componentInstance.aircraftUUID = aircraft.uuid!;
+    dialogRef.afterClosed().subscribe(() => this.ngOnInit());
+  }
+
+  /* Aircrafts import dialog opening */
+  importAircrafts() {
+    let dialogRef: MatDialogRef<ImportAircraftsComponent> = this.dialog.open(
+      ImportAircraftsComponent,
+      {
+        disableClose: false,
+        autoFocus: true,
+        scrollStrategy: new NoopScrollStrategy(),
+      },
+    );
     dialogRef.afterClosed().subscribe(() => this.ngOnInit());
   }
 }
