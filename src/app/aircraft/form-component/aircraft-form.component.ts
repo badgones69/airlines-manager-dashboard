@@ -59,13 +59,15 @@ import { MANUFACTURERS } from '../../shared/data/manufacturers';
 import {
   getAircraftFormTitle,
   getFlightsInputLabel,
-  getHomeHubLabel,
-  getManufacturerLabel,
-  getModelLabel,
   getNumberFlightsLabel,
   getUnknownManufacturerErrorMessage,
   getUnknownModelErrorMessage,
 } from '../../shared/labels/forms/aircraft-form';
+import {
+  getHomeHubLabel,
+  getManufacturerLabel,
+  getModelLabel,
+} from '../../shared/labels/commons/aircraft-common';
 import { Model } from '../../shared/dto/Model';
 import { getUnknownAirportErrorMessage } from '../../shared/labels/forms/route-form';
 import { Airport } from '../../shared/dto/Airport';
@@ -615,6 +617,7 @@ export class AircraftFormComponent implements OnInit {
         aircraftFlights.flights,
         this.aircraftForm.value.homeHub,
         this.hubRoutes,
+        false,
       );
     });
 

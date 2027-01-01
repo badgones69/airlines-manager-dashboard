@@ -41,21 +41,20 @@ export class AddUserComponent implements OnInit {
   }
 
   /* User adding */
-  addUser(user: any): void {
+  async addUser(user: any): Promise<void> {
     // User creation
-    this.userService.createUser(user).then((result: any) => {
-      // If user is created
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(
-            this.formMode,
-          )} ${getUserFormTitle()}`.toUpperCase(),
-          `${getUserFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to users list
-        this.router.navigate(['users', 'list']);
-      }
-    });
+    const result = await this.userService.createUser(user, false);
+    // If user is created
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(
+          this.formMode,
+        )} ${getUserFormTitle()}`.toUpperCase(),
+        `${getUserFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to users list
+      void this.router.navigate(['users', 'list']);
+    }
   }
 }

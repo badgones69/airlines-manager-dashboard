@@ -1,5 +1,23 @@
 <h1 align="center">AM Dashboard</h1>
 <h1 align="center">
+    <a href="https://github.com/badgones69/airlines-manager-dashboard/tree/1.6.0">1.6.0</a>
+    (2027-01-01)
+</h1>
+
+<h3>Features</h3>
+
+<ul>
+  <li><h4><ins>ADMINISTRATOR OR MANAGER PROFILE</ins></h4></li>
+  <ul>
+    <li><b>USER :</b> importing</li>
+    <li><b>HUB :</b> importing</li>
+    <li><b>DESTINATION :</b> importing</li>
+    <li><b>ROUTE :</b> importing</li>
+    <li><b>AIRCRAFT & FLIGHTS :</b> importing</li>
+  </ul>
+</ul>
+<br />
+<h1 align="center">
     <a href="https://github.com/badgones69/airlines-manager-dashboard/tree/1.5.6">1.5.6</a>
     (2026-10-04)
 </h1>

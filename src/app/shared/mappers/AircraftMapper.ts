@@ -39,6 +39,16 @@ export class AircraftMapper {
     } as Aircraft;
   }
 
+  /* DTO => DB mapping (aircrafts list) */
+  public aircraftsListToDB(aircraftsListToDB: any[]): Aircraft[] {
+    let aircraftsList: any[] = [];
+
+    for (const aircraftToDB of aircraftsListToDB) {
+      aircraftsList.push(this.aircraftToDB(aircraftToDB));
+    }
+    return aircraftsList;
+  }
+
   /* DTO => DB mapping */
   public aircraftToDB(aircraftToDB: any): any {
     return {

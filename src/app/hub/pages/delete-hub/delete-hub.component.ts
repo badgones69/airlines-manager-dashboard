@@ -45,22 +45,29 @@ export class DeleteHubComponent implements OnInit {
     // If deletion is confirmed by user
     if (isDeletionDialogConfirmed) {
       // Hub deletion
-      this.airportService.deleteAirport(this.hubUUID).then((response) => {
-        // If hub is deleted
-        if (response.status === 204) {
-          /* Success notification showing */
-          this.notificationService.showSuccessNotification(
-            this.deleteHubDialogTitle.toUpperCase(),
-            getHubFormSuccessNotificationMessage(DELETE_FORM_MODE),
-          );
-        } else {
-          /* Technical error notification showing */
-          this.notificationService.showErrorNotification(
-            `${getTechnicalErrorTitle()}`,
-            `${getTechnicalErrorMessage()}`,
-          );
-        }
-      });
+      this.airportService
+        .deleteAirport(this.hubUUID)
+        .then((response) => {
+          // If hub is deleted
+          if (response.status === 204) {
+            /* Success notification showing */
+            this.notificationService.showSuccessNotification(
+              this.deleteHubDialogTitle.toUpperCase(),
+              getHubFormSuccessNotificationMessage(DELETE_FORM_MODE),
+            );
+          } else {
+            throw new Error('Technical error');
+          }
+        })
+        .catch((error: Error) => {
+          if (error.message === 'Technical error') {
+            /* Technical error notification showing */
+            this.notificationService.showErrorNotification(
+              `${getTechnicalErrorTitle()}`,
+              `${getTechnicalErrorMessage()}`,
+            );
+          }
+        });
     }
   }
 }

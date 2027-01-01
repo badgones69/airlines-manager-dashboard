@@ -55,20 +55,19 @@ export class EditUserComponent implements OnInit {
   }
 
   /* User editing */
-  editUser(user: any): void {
+  async editUser(user: any): Promise<void> {
     user.userUUID = this.initUserToEdit.uuid;
     // User updating
-    this.userService.updateUser(user).then((result: any) => {
-      // If user is updated
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          `${getFormModeLabel(this.formMode)} ${getUserFormTitle()}`,
-          `${getUserFormSuccessNotificationMessage(this.formMode)}`,
-        );
-        // Redirection to users list
-        this.router.navigate(['users', 'list']);
-      }
-    });
+    const result = await this.userService.updateUser(user);
+    // If user is updated
+    if (result) {
+      /* Success notification showing */
+      this.notificationService.showSuccessNotification(
+        `${getFormModeLabel(this.formMode)} ${getUserFormTitle()}`,
+        `${getUserFormSuccessNotificationMessage(this.formMode)}`,
+      );
+      // Redirection to users list
+      void this.router.navigate(['users', 'list']);
+    }
   }
 }
