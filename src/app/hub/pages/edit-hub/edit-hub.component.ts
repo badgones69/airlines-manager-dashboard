@@ -61,9 +61,7 @@ export class EditHubComponent implements OnInit {
     if (result) {
       /* Success notification showing */
       this.notificationService.showSuccessNotification(
-        `${getFormModeLabel(
-          this.formMode,
-        )} ${getHubFormTitle()}`.toUpperCase(),
+        `${getFormModeLabel(this.formMode)} ${getHubFormTitle()}`.toUpperCase(),
         `${getHubFormSuccessNotificationMessage(this.formMode)}`,
       );
       // Redirection to hubs list

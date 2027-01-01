@@ -51,31 +51,34 @@ export class ImportRoutesComponent implements OnInit {
 
   /* Routes importing */
   importRoutes(routes: any[]): void {
-    isValidRoutesList(routes, this.airportService).then((isValid: boolean) => {
-      if (isValid) {
-        const routesListToDB: any[] = this.routeMapper.routesListToDB(routes);
-        // Routes import
-        return this.routeService.importRoutes(routesListToDB);
-      } else {
-        throw new Error('Import file data error');
-      }
-    }).then((result: any) => {
-      // If routes are imported
-      if (result) {
-        /* Success notification showing */
-        this.notificationService.showSuccessNotification(
-          this.routesImportDialogTitle.toUpperCase(),
-          `${getImportRoutesFormSuccessNotificationMessage()}`,
-        );
-      }
-    }).catch((error: Error) => {
-      if (error.message === 'Import file data error') {
-        /* Import file data error notification showing */
-        this.notificationService.showErrorNotification(
-          this.routesImportDialogTitle.toUpperCase(),
-          `${getImportFileDataErrorNotificationMessage()}`,
-        );
-      }
-    });
+    isValidRoutesList(routes, this.airportService)
+      .then((isValid: boolean) => {
+        if (isValid) {
+          const routesListToDB: any[] = this.routeMapper.routesListToDB(routes);
+          // Routes import
+          return this.routeService.importRoutes(routesListToDB);
+        } else {
+          throw new Error('Import file data error');
+        }
+      })
+      .then((result: any) => {
+        // If routes are imported
+        if (result) {
+          /* Success notification showing */
+          this.notificationService.showSuccessNotification(
+            this.routesImportDialogTitle.toUpperCase(),
+            `${getImportRoutesFormSuccessNotificationMessage()}`,
+          );
+        }
+      })
+      .catch((error: Error) => {
+        if (error.message === 'Import file data error') {
+          /* Import file data error notification showing */
+          this.notificationService.showErrorNotification(
+            this.routesImportDialogTitle.toUpperCase(),
+            `${getImportFileDataErrorNotificationMessage()}`,
+          );
+        }
+      });
   }
 }

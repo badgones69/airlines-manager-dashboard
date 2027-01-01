@@ -28,8 +28,14 @@ import { BehaviorSubject } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { mapImportFileData } from '../../utils/import-utils';
 import { isValidHeader } from '../../imports-validators/commons-validators';
-import { IMPORT_AIRCRAFTS, IMPORT_FORM_MODE } from '../../constants/forms-constants';
-import { FLIGHTS_IMPORT_HEADER, getNumberAircraftsLabel } from '../../labels/dialogs/import-aircrafts-dialog';
+import {
+  IMPORT_AIRCRAFTS,
+  IMPORT_FORM_MODE,
+} from '../../constants/forms-constants';
+import {
+  FLIGHTS_IMPORT_HEADER,
+  getNumberAircraftsLabel,
+} from '../../labels/dialogs/import-aircrafts-dialog';
 
 @Component({
   selector: 'import-dialog',
@@ -99,7 +105,9 @@ export class ImportDialogComponent implements OnInit {
           let headers: string | undefined = lines.shift();
 
           if (this.origin === IMPORT_AIRCRAFTS) {
-            const flightHeader: string = lines.includes(FLIGHTS_IMPORT_HEADER) ? lines.splice(lines.indexOf(FLIGHTS_IMPORT_HEADER), 1)[0] : '';
+            const flightHeader: string = lines.includes(FLIGHTS_IMPORT_HEADER)
+              ? lines.splice(lines.indexOf(FLIGHTS_IMPORT_HEADER), 1)[0]
+              : '';
             headers += `\r\n${flightHeader}`;
           }
 
@@ -125,8 +133,12 @@ export class ImportDialogComponent implements OnInit {
         .finally(() => {
           if (this.importFileData.length > 0) {
             if (this.origin === IMPORT_AIRCRAFTS) {
-              const aircraftsCount: number = this.importFileData.filter(line => !line.includes(':')).length;
-              const flightsCount: number = this.importFileData.filter(line => line.includes(':')).length;
+              const aircraftsCount: number = this.importFileData.filter(
+                (line) => !line.includes(':'),
+              ).length;
+              const flightsCount: number = this.importFileData.filter((line) =>
+                line.includes(':'),
+              ).length;
 
               this.importFileSize$.next(
                 `${getNumberAircraftsLabel(aircraftsCount, flightsCount)}`,

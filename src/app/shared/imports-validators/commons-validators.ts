@@ -1,4 +1,10 @@
-import { IMPORT_USERS, IMPORT_HUBS, IMPORT_DESTINATIONS, IMPORT_ROUTES, IMPORT_AIRCRAFTS } from '../constants/forms-constants';
+import {
+  IMPORT_USERS,
+  IMPORT_HUBS,
+  IMPORT_DESTINATIONS,
+  IMPORT_ROUTES,
+  IMPORT_AIRCRAFTS,
+} from '../constants/forms-constants';
 import { getUsersImportTemplateFile } from '../labels/dialogs/import-users-dialog';
 import { getAirportsImportTemplateFile } from '../labels/commons/airport-common';
 import { getRoutesImportTemplateFile } from '../labels/dialogs/import-routes-dialog';

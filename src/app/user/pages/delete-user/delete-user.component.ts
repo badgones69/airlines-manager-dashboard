@@ -45,27 +45,29 @@ export class DeleteUserComponent implements OnInit {
     // If deletion is confirmed by user
     if (isDeletionDialogConfirmed) {
       // User deletion
-      this.userService.deleteUser(this.userUUID).then((response) => {
-        // If user is deleted
-        if (response.status === 204) {
-          /* Success notification showing */
-          this.notificationService.showSuccessNotification(
-            this.deleteUserDialogTitle.toUpperCase(),
-            getUserFormSuccessNotificationMessage(DELETE_FORM_MODE),
-          );
-        } else {
-          throw new Error('Technical error');
-        }
-      })
-      .catch((error: Error) => {
-        if (error.message === 'Technical error') {
-          /* Technical error notification showing */
-          this.notificationService.showErrorNotification(
-            `${getTechnicalErrorTitle()}`,
-            `${getTechnicalErrorMessage()}`,
-          );
-        }
-      });
+      this.userService
+        .deleteUser(this.userUUID)
+        .then((response) => {
+          // If user is deleted
+          if (response.status === 204) {
+            /* Success notification showing */
+            this.notificationService.showSuccessNotification(
+              this.deleteUserDialogTitle.toUpperCase(),
+              getUserFormSuccessNotificationMessage(DELETE_FORM_MODE),
+            );
+          } else {
+            throw new Error('Technical error');
+          }
+        })
+        .catch((error: Error) => {
+          if (error.message === 'Technical error') {
+            /* Technical error notification showing */
+            this.notificationService.showErrorNotification(
+              `${getTechnicalErrorTitle()}`,
+              `${getTechnicalErrorMessage()}`,
+            );
+          }
+        });
     }
   }
 }

@@ -1,5 +1,13 @@
-import { getManufacturerLabel, getModelLabel, getHomeHubLabel } from '../commons/aircraft-common';
-import { getAircraftFlightDepartureTimeLabel, getAircraftFlightLengthLabel, getAircraftFlightRouteLabel } from '../commons/flight-common';
+import {
+  getManufacturerLabel,
+  getModelLabel,
+  getHomeHubLabel,
+} from '../commons/aircraft-common';
+import {
+  getAircraftFlightDepartureTimeLabel,
+  getAircraftFlightLengthLabel,
+  getAircraftFlightRouteLabel,
+} from '../commons/flight-common';
 import { getNumberFlightsLabel } from '../forms/aircraft-form';
 
 const AIRCRAFTS_IMPORT_HEADER: string = `ID;${getManufacturerLabel()};${getModelLabel()};${getHomeHubLabel()}`;
@@ -13,7 +21,10 @@ export function getAircraftsImportTemplateFile(): string {
   return `${AIRCRAFTS_IMPORT_HEADER}\r\n${FLIGHTS_IMPORT_HEADER}`;
 }
 
-export function getNumberAircraftsLabel(numberAircrafts: number, numberFlights: number): string {
+export function getNumberAircraftsLabel(
+  numberAircrafts: number,
+  numberFlights: number,
+): string {
   return `${numberAircrafts?.toString()} avion(s) et ${getNumberFlightsLabel(numberFlights)}`;
 }
 

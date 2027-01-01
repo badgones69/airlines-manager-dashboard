@@ -1,4 +1,9 @@
-import { IMPORT_DESTINATIONS, IMPORT_HUBS, IMPORT_ROUTES, IMPORT_USERS } from '../../constants/forms-constants';
+import {
+  IMPORT_DESTINATIONS,
+  IMPORT_HUBS,
+  IMPORT_ROUTES,
+  IMPORT_USERS,
+} from '../../constants/forms-constants';
 import { getNumberDestinationsLabel } from '../dialogs/import-destinations-dialog';
 import { getNumberHubsLabel } from '../dialogs/import-hubs-dialog';
 import { getNumberRoutesLabel } from '../dialogs/import-routes-dialog';

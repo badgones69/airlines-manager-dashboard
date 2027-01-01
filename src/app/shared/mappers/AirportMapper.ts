@@ -44,7 +44,9 @@ export class AirportMapper {
 
   /* DTO => DB mapping */
   public airportToDB(airportToDB: any): any {
-    airportToDB.city = airportToDB.city ? capitalizeWords(airportToDB.city) : undefined;
+    airportToDB.city = airportToDB.city
+      ? capitalizeWords(airportToDB.city)
+      : undefined;
 
     return {
       airportID: airportToDB.id,
